@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sans-Trace — Messagerie privée sans numéro ni mail</title>
+  <meta name="description" content="Marre de donner ton numéro ou ton mail ? Discute, joue et partage sur Sans-Trace uniquement avec un code ami ou un QR code." />
+  <style>
+    :root {
+      --bg: #07070c;
+      --bg-elevated: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f5f5f7;
+      --muted: #a1a1aa;
+      --accent: #7c3aed;
+      --accent-2: #3b82f6;
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.15);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(124, 58, 237, 0.18), transparent 35%),
+        radial-gradient(circle at 85% 25%, rgba(59, 130, 246, 0.14), transparent 35%),
+        radial-gradient(circle at 50% 85%, rgba(124, 58, 237, 0.12), transparent 40%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(7, 7, 12, 0.72);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 14px rgba(124, 58, 237, 0.9);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 8px 28px rgba(124, 58, 237, 0.35);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border-color: var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #111;
+      box-shadow: 0 8px 28px rgba(245, 158, 11, 0.3);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 84px 0 64px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: #c4b5fd;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 5.5vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      max-width: 850px;
+      margin: 0 auto 20px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #c4b5fd, #60a5fa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 56px;
+    }
+
+    /* Mockup Preview */
+    .mockup {
+      max-width: 860px;
+      margin: 0 auto;
+      background: rgba(16, 16, 24, 0.82);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(20px);
+      text-align: left;
+    }
+
+    .mockup-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mockup-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mockup-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .code-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+
+    .mockup-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 16px;
+    }
+
+    .mock-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .msg {
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+      max-width: 82%;
+    }
+
+    .msg-in {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+    }
+
+    .msg-out {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #fff;
+      margin-left: auto;
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Features Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      backdrop-filter: blur(14px);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(124, 58, 237, 0.5);
+    }
+
+    .icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+      background: rgba(124, 58, 237, 0.16);
+      border: 1px solid rgba(124, 58, 237, 0.35);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Mini-Games */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+    }
+
+    .game-tile {
+      border-radius: 20px;
+      padding: 28px 22px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease;
+    }
+
+    .game-tile:hover {
+      transform: translateY(-4px) scale(1.01);
+    }
+
+    .game-tile h3 {
+      font-size: 1.25rem;
+      margin-bottom: 4px;
+    }
+
+    .game-tile p {
+      font-size: 0.88rem;
+      opacity: 0.92;
+    }
+
+    .g-blue { background: linear-gradient(135deg, #38bdf8, #6366f1); }
+    .g-orange { background: linear-gradient(135deg, #fb923c, #ef4444); }
+    .g-mint { background: linear-gradient(135deg, #34d399, #14b8a6); }
+    .g-green { background: linear-gradient(135deg, #84cc16, #16a34a); }
+
+    /* Sans-Trace+ Banner */
+    .plus-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(124, 58, 237, 0.14));
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 28px;
+      padding: 44px 32px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .plus-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: #fcd34d;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    .plus-list {
+      list-style: none;
+      margin-top: 16px;
+      display: grid;
+      gap: 8px;
+      color: #e4e4e7;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 760px) {
+      .nav-links {
+        display: none;
+      }
+      .mockup-grid,
+      .plus-box {
+        grid-template-columns: 1fr;
+      }
+      .plus-box {
+        text-align: center;
+      }
+      .plus-list {
+        justify-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">
+        <span class="logo-dot"></span>
+        <span>Sans-Trace</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#fonctionnalites">Fonctionnalités</a>
+        <a href="#jeux">Mini-Jeux</a>
+        <a href="#plus">Sans-Trace+</a>
+      </nav>
+      <a href="#rejoindre" class="btn btn-primary">Rejoindre</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="badge">✨ Aucun numéro • Aucune adresse mail</div>
+        <h1>
+          Marre de donner ton <span class="gradient-text">numéro</span> ou ton <span class="gradient-text">mail</span> ?
+        </h1>
+        <p>
+          Discute en privé, lance des appels vidéo, partage des stories 24h et affronte tes amis aux mini-jeux. Tout se fait simplement avec un <strong>code ami</strong> ou un <strong>QR code</strong>.
+        </p>
+        <div class="hero-actions">
+          <a href="#rejoindre" class="btn btn-primary">Tester Sans-Trace</a>
+          <a href="#fonctionnalites" class="btn btn-secondary">Découvrir l'application</a>
+        </div>
+
+        <!-- Aperçu interactif -->
+        <div class="mockup">
+          <div class="mockup-top">
+            <div class="mockup-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="code-pill">CODE AMI : 123456</div>
+          </div>
+          <div class="mockup-grid">
+            <div class="mock-card">
+              <div class="msg msg-in">Salut ! J'ai pas donné mon numéro, juste mon code ami 😎</div>
+              <div class="msg msg-out">Stylé ! On se fait une partie de Pose-Blocs ?</div>
+              <div class="msg msg-in">Chaud, je te défie sur Fusion après !</div>
+            </div>
+            <div class="mock-card" style="display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;">
+              <div style="font-size:2rem; margin-bottom:8px;">🔒</div>
+              <div style="font-weight:700;">Visibilité contrôlée</div>
+              <p style="font-size:0.85rem; color:var(--muted); margin-top:4px;">
+                Désactive « Découvrir » pour que personne ne te trouve sans ton code ami.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fonctionnalités -->
+    <section id="fonctionnalites">
+      <div class="container">
+        <div class="section-head">
+          <h2>Tout ce qu'il te faut, sans tes données personnelles</h2>
+          <p>Une messagerie moderne pensée pour rester simple, rapide et sous ton contrôle.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon">💬</div>
+            <h3>Messagerie privée</h3>
+            <p>Discute en un-à-un ou en groupe, avec statuts personnalisés (en jeu, étudie, dort...) et mode Ne pas déranger.</p>
+          </article>
+          <article class="card">
+            <div class="icon">🔗</div>
+            <h3>Code ami & QR Code</h3>
+            <p>Ajoute tes proches instantanément sans jamais échanger de numéro de téléphone ni d'adresse e-mail.</p>
+          </article>
+          <article class="card">
+            <div class="icon">📸</div>
+            <h3>Stories 24h</h3>
+            <p>Partage des photos ou des petits textes visibles par tes contacts qui disparaissent automatiquement après 24 heures.</p>
+          </article>
+          <article class="card">
+            <div class="icon">📞</div>
+            <h3>Appels vidéo</h3>
+            <p>Passe directement d'une conversation à un appel audio ou vidéo fluide sans quitter l'application.</p>
+          </article>
+          <article class="card">
+            <div class="icon">📊</div>
+            <h3>Studio intégré</h3>
+            <p>Suis tes amis, tes stories 24h, tes vues, tes vidéos, tes j'aime et tes commentaires depuis ton profil.</p>
+          </article>
+          <article class="card">
+            <div class="icon">🛡️</div>
+            <h3>Sécurité & données</h3>
+            <p>Tu décides si tu apparais dans Découvrir ou si tu restes uniquement joignable avec ton code ami.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mini-jeux -->
+    <section id="jeux">
+      <div class="container">
+        <div class="section-head">
+          <h2>Une pause entre deux messages</h2>
+          <p>4 mini-jeux intégrés directement dans Sans-Trace pour battre les meilleurs scores.</p>
+        </div>
+
+        <div class="games-grid">
+          <div class="game-tile g-blue">
+            <h3>Pose-Blocs</h3>
+            <p>Place tes blocs et explose le record</p>
+          </div>
+          <div class="game-tile g-orange">
+            <h3>Fusion</h3>
+            <p>Fusionne les tuiles identiques</p>
+          </div>
+          <div class="game-tile g-mint">
+            <h3>Paires</h3>
+            <p>Retrouve les cartes identiques</p>
+          </div>
+          <div class="game-tile g-green">
+            <h3>Serpent</h3>
+            <p>Le classique indémodable</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sans-Trace+ -->
+    <section id="plus">
+      <div class="container">
+        <div class="plus-box">
+          <div>
+            <span class="plus-badge">⭐ ABONNEMENT</span>
+            <h2 style="font-size:2rem; margin-bottom:10px;">Passe à Sans-Trace+</h2>
+            <p style="color:var(--muted);">Débloque la personnalisation avancée et des outils en plus pour ton profil.</p>
+            <ul class="plus-list">
+              <li>✅ Graphique d'activité sur 7 jours dans Studio</li>
+              <li>✅ Bannière de profil personnalisée</li>
+              <li>✅ Soutien direct au développement de l'application</li>
+            </ul>
+          </div>
+          <div style="text-align:center;">
+            <a href="#rejoindre" class="btn btn-gold" style="width:100%; max-width:260px;">Découvrir Sans-Trace+</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA / Rejoindre -->
+    <section id="rejoindre" style="text-align:center;">
+      <div class="container">
+        <div class="card" style="max-width:680px; margin:0 auto; padding:44px 28px;">
+          <h2 style="font-size:2rem; margin-bottom:12px;">Prêt à discuter sans laisser de trace ?</h2>
+          <p style="color:var(--muted); margin-bottom:28px;">
+            Remplace le lien ci-dessous par l'URL de ton application ou de ton téléchargement APK dès qu'il est prêt.
+          </p>
+          <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+            <a href="#" class="btn btn-primary" onclick="alert('Remplace ce lien par l’URL de ton app Sans-Trace !'); return false;">Ouvrir Sans-Trace</a>
+            <button class="btn btn-secondary" onclick="copyExampleCode(this)">Copier code démo : 123456</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Sans-Trace — Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <script>
+    function copyExampleCode(btn) {
+      navigator.clipboard.writeText("123456").then(() => {
+        const original = btn.textContent;
+        btn.textContent = "Code copié !";
+        setTimeout(() => { btn.textContent = original; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
