@@ -3,20 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="refresh" content="0; url=https://gae03052014-cell.github.io/Gaetan/" />
-  <script>
-    (function () {
-      var target = "https://gae03052014-cell.github.io/Gaetan/";
-      if (window.location.href !== target) {
-        window.location.replace(target);
-      }
-    })();
-  </script>
-  <title>Sans-Trace — Messagerie privée sans numéro ni mail</title>
+  <title>Sans-Trace v8.0 — Messagerie privée sans numéro ni mail</title>
   <meta name="description" content="Marre de donner ton numéro ou ton mail ? Discute, joue et partage sur Sans-Trace uniquement avec un code ami ou un QR code." />
   <style>
     :root {
-      --bg: #06060b;
+      --bg: #05050a;
       --bg-elevated: rgba(255, 255, 255, 0.05);
       --border: rgba(255, 255, 255, 0.12);
       --text: #f7f7fb;
@@ -24,13 +15,21 @@
       --accent: #7c3aed;
       --accent-2: #3b82f6;
       --neon: #c084fc;
+      --cyan: #38bdf8;
       --gold: #f59e0b;
       --gold-soft: rgba(245, 158, 11, 0.16);
       --radius: 22px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
@@ -40,258 +39,503 @@
       overflow-x: hidden;
       background-image:
         radial-gradient(ellipse 65% 45% at 50% -5%, rgba(124, 58, 237, 0.34), transparent 65%),
-        radial-gradient(circle at 12% 28%, rgba(59, 130, 246, 0.18), transparent 40%),
+        radial-gradient(circle at 12% 28%, rgba(56, 189, 248, 0.16), transparent 40%),
         radial-gradient(circle at 88% 35%, rgba(192, 132, 252, 0.16), transparent 42%),
         radial-gradient(circle at 50% 92%, rgba(124, 58, 237, 0.14), transparent 45%);
     }
 
-    a { color: inherit; text-decoration: none; }
-    .container { width: min(1140px, 92%); margin: 0 auto; }
-
-    /* Bandeau redirection */
-    .redirect-bar {
-      background: linear-gradient(90deg, rgba(124, 58, 237, 0.25), rgba(59, 130, 246, 0.25));
-      border-bottom: 1px solid rgba(192, 132, 252, 0.3);
-      padding: 9px 16px;
-      text-align: center;
-      font-size: 0.88rem;
-      color: #f3e8ff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
-    .redirect-bar a {
-      text-decoration: underline;
-      font-weight: 700;
-      color: #fff;
+    .container {
+      width: min(1140px, 92%);
+      margin: 0 auto;
     }
 
     /* Navigation */
     header {
-      position: sticky; top: 0; z-index: 50;
+      position: sticky;
+      top: 0;
+      z-index: 50;
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      background: rgba(6, 6, 11, 0.78);
+      background: rgba(5, 5, 10, 0.78);
       border-bottom: 1px solid var(--border);
     }
 
     .nav {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 72px; gap: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
     }
 
     .logo {
-      font-size: 1.32rem; font-weight: 850; letter-spacing: -0.02em;
-      display: flex; align-items: center; gap: 10px;
+      font-size: 1.32rem;
+      font-weight: 850;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .logo-dot {
-      width: 12px; height: 12px; border-radius: 50%;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
       background: linear-gradient(135deg, var(--neon), var(--accent-2));
       box-shadow: 0 0 18px rgba(192, 132, 252, 0.95);
     }
 
     .version-tag {
-      font-size: 0.74rem; font-weight: 700; padding: 2px 9px; border-radius: 999px;
-      background: rgba(124, 58, 237, 0.24); color: #e9d5ff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.24);
+      color: #e9d5ff;
       border: 1px solid rgba(233, 213, 255, 0.35);
     }
 
-    .nav-links { display: flex; align-items: center; gap: 26px; font-size: 0.95rem; color: var(--muted); }
-    .nav-links a:hover { color: var(--text); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 13px 24px; border-radius: 999px; font-weight: 700; font-size: 0.95rem;
-      border: 1px solid transparent; cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      border: 1px solid transparent;
+      cursor: pointer;
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
-    .btn:hover { transform: translateY(-2px); }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
 
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff;
-      box-shadow: 0 10px 32px rgba(124, 58, 237, 0.45);
+      box-shadow: 0 10px 32px rgba(124, 58, 237, 0.42);
     }
 
     .btn-secondary {
-      background: var(--bg-elevated); color: var(--text);
-      border-color: var(--border); backdrop-filter: blur(12px);
+      background: var(--bg-elevated);
+      color: var(--text);
+      border-color: var(--border);
+      backdrop-filter: blur(12px);
     }
-    .btn-secondary:hover { border-color: rgba(192, 132, 252, 0.5); }
+
+    .btn-secondary:hover {
+      border-color: rgba(192, 132, 252, 0.5);
+    }
 
     .btn-gold {
-      background: linear-gradient(135deg, #fbbf24, #d97706);
-      color: #111; box-shadow: 0 10px 30px rgba(245, 158, 11, 0.35);
+      background: linear-gradient(135deg, #fde047, var(--gold));
+      color: #111;
+      box-shadow: 0 10px 30px rgba(245, 158, 11, 0.35);
     }
 
     /* Hero */
-    .hero { padding: 86px 0 64px; text-align: center; position: relative; }
+    .hero {
+      padding: 78px 0 60px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: center;
+    }
 
     .badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 7px 16px; border-radius: 999px;
-      background: rgba(124, 58, 237, 0.14);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.16);
       border: 1px solid rgba(192, 132, 252, 0.35);
-      font-size: 0.86rem; color: #f3e8ff; margin-bottom: 24px;
-      box-shadow: 0 0 24px rgba(124, 58, 237, 0.2);
+      font-size: 0.85rem;
+      color: #f3e8ff;
+      margin-bottom: 20px;
     }
 
     .hero h1 {
-      font-size: clamp(2.45rem, 6vw, 4.5rem);
-      font-weight: 900; line-height: 1.05; letter-spacing: -0.035em;
-      max-width: 900px; margin: 0 auto 22px;
-      text-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+      font-size: clamp(2.3rem, 5.4vw, 4.1rem);
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      margin-bottom: 18px;
     }
 
     .gradient-text {
-      background: linear-gradient(135deg, #f3e8ff, #c084fc, #60a5fa);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
+      background: linear-gradient(135deg, #ffffff, #c084fc, var(--cyan));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .hero p {
-      font-size: clamp(1.06rem, 2vw, 1.26rem);
-      color: var(--muted); max-width: 670px; margin: 0 auto 36px;
-    }
-
-    .hero-actions {
-      display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
-      margin-bottom: 58px;
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 620px;
+      margin-bottom: 24px;
     }
 
     .proof-strip {
-      display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;
-      margin-bottom: 36px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
     }
 
     .proof-chip {
-      padding: 8px 14px; border-radius: 12px;
-      background: var(--bg-elevated); border: 1px solid var(--border);
-      font-size: 0.86rem; color: #e4e4e7;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: #e4e4e7;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .auto-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    /* QR Card */
+    .qr-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .qr-box {
+      width: 196px;
+      height: 196px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      background: #fff;
+      padding: 10px;
+      display: grid;
+      place-items: center;
+    }
+
+    .qr-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .url-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      word-break: break-all;
+      margin-bottom: 12px;
     }
 
     /* Mockup Preview */
     .mockup {
-      max-width: 900px; margin: 0 auto;
+      max-width: 920px;
+      margin: 0 auto 24px;
       background: linear-gradient(180deg, rgba(22, 20, 36, 0.92), rgba(11, 11, 18, 0.94));
       border: 1px solid rgba(192, 132, 252, 0.28);
-      border-radius: 28px; padding: 22px;
-      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
-      backdrop-filter: blur(22px); text-align: left;
+      border-radius: 28px;
+      padding: 22px;
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.72);
+      text-align: left;
     }
 
     .mockup-top {
-      display: flex; align-items: center; justify-content: space-between;
-      padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .mockup-dots { display: flex; gap: 6px; }
-    .mockup-dots span { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); }
+    .mockup-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mockup-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+    }
 
     .code-pill {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem;
-      padding: 5px 13px; border-radius: 999px;
-      background: rgba(59, 130, 246, 0.18); color: #bfdbfe;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.18);
+      color: #bfdbfe;
       border: 1px solid rgba(96, 165, 250, 0.4);
     }
 
-    .mockup-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 16px; }
+    .mockup-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 16px;
+    }
 
     .mock-card {
       background: rgba(255, 255, 255, 0.035);
-      border: 1px solid var(--border); border-radius: 18px; padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
     }
 
-    .msg { padding: 10px 14px; border-radius: 14px; font-size: 0.92rem; margin-bottom: 10px; max-width: 84%; }
-    .msg-in { background: rgba(255, 255, 255, 0.09); color: var(--text); }
-    .msg-out { background: linear-gradient(135deg, var(--accent-2), var(--accent)); color: #fff; margin-left: auto; }
+    .msg {
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+      max-width: 84%;
+    }
+
+    .msg-in {
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--text);
+    }
+
+    .msg-out {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #fff;
+      margin-left: auto;
+    }
 
     /* Sections */
-    section { padding: 76px 0; }
-    .section-head { text-align: center; margin-bottom: 48px; }
-    .section-head h2 {
-      font-size: clamp(1.85rem, 3.6vw, 2.65rem);
-      font-weight: 850; letter-spacing: -0.025em; margin-bottom: 12px;
+    section {
+      padding: 68px 0;
     }
-    .section-head p { color: var(--muted); max-width: 620px; margin: 0 auto; }
 
-    /* Features Grid */
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .section-head {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-weight: 850;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
 
     .card {
-      background: var(--bg-elevated); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 28px; backdrop-filter: blur(14px);
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      backdrop-filter: blur(14px);
+      transition: transform 0.22s ease, border-color 0.22s ease;
     }
+
     .card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-4px);
       border-color: rgba(192, 132, 252, 0.55);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
     }
 
     .icon {
-      width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
-      font-size: 1.45rem; margin-bottom: 16px;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      margin-bottom: 16px;
       background: linear-gradient(135deg, rgba(124, 58, 237, 0.24), rgba(59, 130, 246, 0.18));
       border: 1px solid rgba(192, 132, 252, 0.35);
     }
-    .card h3 { font-size: 1.16rem; margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
 
     /* Mini-Games */
-    .games-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 18px; }
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 18px;
+    }
+
     .game-tile {
-      border-radius: 22px; padding: 28px 22px; color: #fff; min-height: 156px;
-      display: flex; flex-direction: column; justify-content: flex-end;
+      border-radius: 22px;
+      padding: 28px 22px;
+      color: #fff;
+      min-height: 156px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
       box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
       transition: transform 0.2s ease;
     }
-    .game-tile:hover { transform: translateY(-5px) scale(1.015); }
-    .game-tile h3 { font-size: 1.28rem; margin-bottom: 4px; }
-    .game-tile p { font-size: 0.9rem; opacity: 0.94; }
+
+    .game-tile:hover {
+      transform: translateY(-4px) scale(1.015);
+    }
+
+    .game-tile h3 {
+      font-size: 1.28rem;
+      margin-bottom: 4px;
+    }
+
+    .game-tile p {
+      font-size: 0.9rem;
+      opacity: 0.94;
+    }
+
     .g-blue { background: linear-gradient(135deg, #38bdf8, #6366f1); }
     .g-orange { background: linear-gradient(135deg, #fb923c, #ef4444); }
     .g-mint { background: linear-gradient(135deg, #34d399, #14b8a6); }
     .g-green { background: linear-gradient(135deg, #84cc16, #16a34a); }
 
     /* Gallery */
-    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
     .shot-card {
-      background: var(--bg-elevated); border: 1px solid var(--border);
-      border-radius: 18px; padding: 12px; text-align: left;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      text-align: left;
     }
+
     .shot-card img {
-      width: 100%; aspect-ratio: 16 / 10; object-fit: cover;
-      border-radius: 12px; display: block; background: rgba(255, 255, 255, 0.03);
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      background: rgba(255, 255, 255, 0.03);
     }
-    .shot-caption { margin-top: 10px; font-size: 0.9rem; color: var(--muted); }
+
+    .shot-caption {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
 
     /* Sans-Trace+ Banner */
     .plus-box {
       background: linear-gradient(135deg, rgba(245, 158, 11, 0.17), rgba(124, 58, 237, 0.18));
       border: 1px solid rgba(251, 191, 36, 0.45);
-      border-radius: 28px; padding: 44px 32px;
-      display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 28px; align-items: center;
+      border-radius: 28px;
+      padding: 44px 32px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 28px;
+      align-items: center;
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
     }
+
     .plus-badge {
-      display: inline-block; padding: 4px 12px; border-radius: 999px;
-      background: var(--gold-soft); color: #fcd34d; font-weight: 700; font-size: 0.85rem; margin-bottom: 12px;
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: #fcd34d;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
     }
-    .plus-list { list-style: none; margin-top: 16px; display: grid; gap: 8px; color: #f4f4f6; }
+
+    .plus-list {
+      list-style: none;
+      margin-top: 16px;
+      display: grid;
+      gap: 8px;
+      color: #f4f4f6;
+    }
 
     .notice {
-      margin-top: 22px; padding: 16px 20px; border-radius: 16px;
-      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
-      color: var(--muted); font-size: 0.9rem; text-align: left;
+      margin-top: 22px;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: left;
     }
 
-    footer { border-top: 1px solid var(--border); padding: 40px 0; text-align: center; color: var(--muted); font-size: 0.9rem; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
 
-    @media (max-width: 760px) {
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
       .nav-links { display: none; }
       .mockup-grid, .plus-box { grid-template-columns: 1fr; }
       .plus-box { text-align: center; }
@@ -300,11 +544,6 @@
   </style>
 </head>
 <body>
-
-  <div class="redirect-bar">
-    <span>⚡ Redirection automatique vers Sans-Trace…</span>
-    <a href="https://gae03052014-cell.github.io/Gaetan/" target="_blank" rel="noopener">Ouvrir maintenant</a>
-  </div>
 
   <header>
     <div class="container nav">
@@ -319,34 +558,60 @@
         <a href="#captures">Captures</a>
         <a href="#plus">Sans-Trace+</a>
       </nav>
-      <a href="https://gae03052014-cell.github.io/Gaetan/" target="_blank" rel="noopener" class="btn btn-primary">Ouvrir l'app</a>
+      <div class="nav-actions">
+        <button class="btn btn-secondary" id="copyNavBtn" type="button">Copier le lien</button>
+        <a href="https://gae03052014-cell.github.io/Gaetan/" target="_blank" rel="noopener" class="btn btn-primary">Ouvrir l'app</a>
+      </div>
     </div>
   </header>
 
   <main>
-    <!-- Hero -->
+    <!-- Hero + QR Card -->
     <section class="hero">
+      <div class="container" style="display:contents;">
+        <div>
+          <div class="badge">✨ Aucun numéro • Aucune adresse mail • Compte par mot de passe</div>
+          <h1>
+            Marre de donner ton <span class="gradient-text">numéro</span> ou ton <span class="gradient-text">mail</span> ?
+          </h1>
+          <p>
+            Discute en privé, lance des appels vidéo, partage des stories 24h et affronte tes amis aux mini-jeux. Tout se fait simplement avec un <strong>code ami</strong> ou un <strong>QR code</strong>.
+          </p>
+
+          <div class="proof-strip">
+            <div class="proof-chip">🔒 Visibilité sur mesure</div>
+            <div class="proof-chip">🎮 4 mini-jeux intégrés</div>
+            <div class="proof-chip">⭐ Option Sans-Trace+</div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="https://gae03052014-cell.github.io/Gaetan/" target="_blank" rel="noopener" class="btn btn-primary">Tester Sans-Trace</a>
+            <a href="#fonctionnalites" class="btn btn-secondary">Découvrir l'application</a>
+          </div>
+
+          <label class="auto-toggle">
+            <input type="checkbox" id="autoRedirect" />
+            Rediriger automatiquement après 4 s (si le navigateur l'autorise)
+          </label>
+          <div id="statusMsg" style="margin-top:8px; font-size:0.86rem; color:#e9d5ff;"></div>
+        </div>
+
+        <aside class="qr-card">
+          <div class="qr-box">
+            <img
+              src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=https%3A%2F%2Fgae03052014-cell.github.io%2FGaetan%2F"
+              alt="QR code vers Sans-Trace"
+            />
+          </div>
+          <div class="url-chip">https://gae03052014-cell.github.io/Gaetan/</div>
+          <a class="btn btn-gold" style="width:100%;" href="https://gae03052014-cell.github.io/Gaetan/" target="_blank" rel="noopener">Ouvrir maintenant</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Aperçu interactif -->
+    <section style="padding-top:0;">
       <div class="container">
-        <div class="badge">✨ Aucun numéro • Aucune adresse mail • Compte par mot de passe</div>
-        <h1>
-          Marre de donner ton <span class="gradient-text">numéro</span> ou ton <span class="gradient-text">mail</span> ?
-        </h1>
-        <p>
-          Discute en privé, lance des appels vidéo, partage des stories 24h et affronte tes amis aux mini-jeux. Tout se fait simplement avec un <strong>code ami</strong> ou un <strong>QR code</strong>.
-        </p>
-
-        <div class="proof-strip">
-          <div class="proof-chip">🔒 Visibilité sur mesure</div>
-          <div class="proof-chip">🎮 4 mini-jeux intégrés</div>
-          <div class="proof-chip">⭐ Option Sans-Trace+</div>
-        </div>
-
-        <div class="hero-actions">
-          <a href="https://gae03052014-cell.github.io/Gaetan/" target="_blank" rel="noopener" class="btn btn-primary">Tester Sans-Trace</a>
-          <a href="#fonctionnalites" class="btn btn-secondary">Découvrir l'application</a>
-        </div>
-
-        <!-- Aperçu interactif -->
         <div class="mockup">
           <div class="mockup-top">
             <div class="mockup-dots"><span></span><span></span><span></span></div>
@@ -486,7 +751,7 @@
         <div class="card" style="max-width:680px; margin:0 auto; padding:44px 28px;">
           <h2 style="font-size:2rem; margin-bottom:12px;">Prêt à discuter sans laisser de trace ?</h2>
           <p style="color:var(--muted); margin-bottom:28px;">
-            Redirection automatique vers l'application en cours, ou clique ci-dessous pour l'ouvrir immédiatement.
+            Accède directement à la version web hébergée sur GitHub Pages ou copie le code ami de démonstration.
           </p>
           <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
             <a href="https://gae03052014-cell.github.io/Gaetan/" target="_blank" rel="noopener" class="btn btn-primary">Ouvrir Sans-Trace</a>
@@ -507,6 +772,41 @@
   </footer>
 
   <script>
+    const APP_URL = "https://gae03052014-cell.github.io/Gaetan/";
+    const copyNavBtn = document.getElementById("copyNavBtn");
+    const autoRedirect = document.getElementById("autoRedirect");
+    const statusMsg = document.getElementById("statusMsg");
+    let intervalId = null;
+
+    copyNavBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(APP_URL);
+        copyNavBtn.textContent = "Copié !";
+        setTimeout(() => (copyNavBtn.textContent = "Copier le lien"), 1800);
+      } catch {
+        copyNavBtn.textContent = "Lien prêt";
+      }
+    });
+
+    autoRedirect.addEventListener("change", () => {
+      clearInterval(intervalId);
+      if (!autoRedirect.checked) {
+        statusMsg.textContent = "";
+        return;
+      }
+      let left = 4;
+      statusMsg.textContent = `Ouverture dans ${left} s…`;
+      intervalId = setInterval(() => {
+        left -= 1;
+        if (left <= 0) {
+          clearInterval(intervalId);
+          window.location.assign(APP_URL);
+        } else {
+          statusMsg.textContent = `Ouverture dans ${left} s…`;
+        }
+      }, 1000);
+    });
+
     function copyExampleCode(btn) {
       navigator.clipboard.writeText("123456").then(() => {
         const original = btn.textContent;
