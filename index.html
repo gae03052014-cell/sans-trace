@@ -67,6 +67,7 @@
       align-items: center;
       justify-content: space-between;
       height: 70px;
+      gap: 16px;
     }
 
     .logo {
@@ -84,6 +85,16 @@
       border-radius: 50%;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       box-shadow: 0 0 14px rgba(124, 58, 237, 0.9);
+    }
+
+    .version-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.22);
+      color: #c4b5fd;
+      border: 1px solid rgba(196, 181, 253, 0.3);
     }
 
     .nav-links {
@@ -367,6 +378,36 @@
     .g-mint { background: linear-gradient(135deg, #34d399, #14b8a6); }
     .g-green { background: linear-gradient(135deg, #84cc16, #16a34a); }
 
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .shot-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      text-align: left;
+    }
+
+    .shot-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .shot-caption {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
     /* Sans-Trace+ Banner */
     .plus-box {
       background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(124, 58, 237, 0.14));
@@ -396,6 +437,17 @@
       display: grid;
       gap: 8px;
       color: #e4e4e7;
+    }
+
+    .notice {
+      margin-top: 22px;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: left;
     }
 
     /* Footer */
@@ -431,13 +483,15 @@
       <a href="#" class="logo">
         <span class="logo-dot"></span>
         <span>Sans-Trace</span>
+        <span class="version-tag">v8.0</span>
       </a>
       <nav class="nav-links">
         <a href="#fonctionnalites">Fonctionnalités</a>
         <a href="#jeux">Mini-Jeux</a>
+        <a href="#captures">Captures</a>
         <a href="#plus">Sans-Trace+</a>
       </nav>
-      <a href="#rejoindre" class="btn btn-primary">Rejoindre</a>
+      <a href="https://gae03052014-cell.github.io/Gaetan/" target="_blank" rel="noopener" class="btn btn-primary">Ouvrir l'app</a>
     </div>
   </header>
 
@@ -445,7 +499,7 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container">
-        <div class="badge">✨ Aucun numéro • Aucune adresse mail</div>
+        <div class="badge">✨ Aucun numéro • Aucune adresse mail • Compte par mot de passe</div>
         <h1>
           Marre de donner ton <span class="gradient-text">numéro</span> ou ton <span class="gradient-text">mail</span> ?
         </h1>
@@ -453,7 +507,7 @@
           Discute en privé, lance des appels vidéo, partage des stories 24h et affronte tes amis aux mini-jeux. Tout se fait simplement avec un <strong>code ami</strong> ou un <strong>QR code</strong>.
         </p>
         <div class="hero-actions">
-          <a href="#rejoindre" class="btn btn-primary">Tester Sans-Trace</a>
+          <a href="https://gae03052014-cell.github.io/Gaetan/" target="_blank" rel="noopener" class="btn btn-primary">Tester Sans-Trace</a>
           <a href="#fonctionnalites" class="btn btn-secondary">Découvrir l'application</a>
         </div>
 
@@ -555,6 +609,35 @@
       </div>
     </section>
 
+    <!-- Captures -->
+    <section id="captures">
+      <div class="container">
+        <div class="section-head">
+          <h2>Aperçu de l'interface</h2>
+          <p>Dépose tes captures recadrées dans un dossier <code>img/</code> sur ton dépôt GitHub.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="shot-card">
+            <img src="img/messages.jpg" alt="Écran Messages Sans-Trace" onerror="this.style.opacity='0.25'" />
+            <div class="shot-caption">Messages & code ami (123456)</div>
+          </div>
+          <div class="shot-card">
+            <img src="img/jeux.jpg" alt="Écran Mini-Jeux Sans-Trace" onerror="this.style.opacity='0.25'" />
+            <div class="shot-caption">Pose-Blocs, Fusion, Paires & Serpent</div>
+          </div>
+          <div class="shot-card">
+            <img src="img/profil.jpg" alt="Écran Profil et QR Code Sans-Trace" onerror="this.style.opacity='0.25'" />
+            <div class="shot-caption">Profil, bio & partage par QR code</div>
+          </div>
+          <div class="shot-card">
+            <img src="img/visibilite.jpg" alt="Réglages visibilité et Studio Sans-Trace" onerror="this.style.opacity='0.25'" />
+            <div class="shot-caption">Visibilité, sécurité & Studio</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Sans-Trace+ -->
     <section id="plus">
       <div class="container">
@@ -570,7 +653,7 @@
             </ul>
           </div>
           <div style="text-align:center;">
-            <a href="#rejoindre" class="btn btn-gold" style="width:100%; max-width:260px;">Découvrir Sans-Trace+</a>
+            <a href="https://gae03052014-cell.github.io/Gaetan/" target="_blank" rel="noopener" class="btn btn-gold" style="width:100%; max-width:260px;">Découvrir Sans-Trace+</a>
           </div>
         </div>
       </div>
@@ -582,11 +665,14 @@
         <div class="card" style="max-width:680px; margin:0 auto; padding:44px 28px;">
           <h2 style="font-size:2rem; margin-bottom:12px;">Prêt à discuter sans laisser de trace ?</h2>
           <p style="color:var(--muted); margin-bottom:28px;">
-            Remplace le lien ci-dessous par l'URL de ton application ou de ton téléchargement APK dès qu'il est prêt.
+            Accède directement à la version web hébergée sur GitHub Pages ou copie le code ami de démonstration.
           </p>
           <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-            <a href="#" class="btn btn-primary" onclick="alert('https://gae03052014-cell.github.io/Gaetan/'); return false;">Ouvrir Sans-Trace</a>
+            <a href="https://gae03052014-cell.github.io/Gaetan/" target="_blank" rel="noopener" class="btn btn-primary">Ouvrir Sans-Trace</a>
             <button class="btn btn-secondary" onclick="copyExampleCode(this)">Copier code démo : 123456</button>
+          </div>
+          <div class="notice">
+            <strong>Transparence prototype :</strong> cette application web reste un prototype sans serveur dédié ; n'y réutilise pas un mot de passe important.
           </div>
         </div>
       </div>
@@ -595,7 +681,7 @@
 
   <footer>
     <div class="container">
-      <p>© 2026 Sans-Trace — Tous droits réservés.</p>
+      <p>© 2026 Sans-Trace — <a href="https://gae03052014-cell.github.io/Gaetan/" target="_blank" rel="noopener">gae03052014-cell.github.io/Gaetan</a></p>
     </div>
   </footer>
 
